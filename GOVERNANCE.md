@@ -15,7 +15,8 @@ and is expected to change as the community grows.
 | **Owner**       | Sets the direction, appoints maintainers, approves releases, and makes the final decision. |
 
 The owner is the founder of the project, who is currently also its
-only maintainer.
+only maintainer. This is a project role; it does not refer to the
+GitHub organization that hosts the repository.
 
 ## Decision-making
 
@@ -60,7 +61,7 @@ owner. The owner considers:
 - reliability in following through on work;
 - adherence to the Code of Conduct.
 
-There is no fixed number of contributions that grant the role. The
+There is no fixed number of contributions that grants the role. The
 owner and the new maintainer agree on the scope, and only the access
 needed for it is granted.
 

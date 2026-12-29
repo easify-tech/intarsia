@@ -2,8 +2,8 @@
 
 ## Supported versions
 
-Intarsia has no stable release yet. Until 1.0, security fixes are made on the
-`main` branch and included in the next release. They are not backported.
+Until 1.0, security fixes are made on the `main` branch and included in the next
+release. They are not backported to earlier releases.
 
 | Version              | Supported |
 |----------------------|-----------|
@@ -45,8 +45,8 @@ project does not offer a bug bounty.
 
 Please keep the vulnerability private until a fix is released or 90 days have
 passed since the report, whichever comes first. If more or less time is needed,
-for example, because the vulnerability is already being exploited, propose another
-date in the report.
+for example, because the vulnerability is already being exploited, propose
+another date in the report or its private discussion.
 
 Confirmed vulnerabilities are normally published as GitHub security advisories
 that list the affected versions, the fixed version, and any workarounds. A CVE

@@ -57,12 +57,6 @@ From the repository root, run:
 cargo run -p intarsia-cli
 ```
 
-Expected output:
-
-```text
-intarsia 0.1.0
-```
-
 ## Project layout
 
 | Path                         | Package         | Responsibility         |
