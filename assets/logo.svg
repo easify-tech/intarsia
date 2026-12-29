@@ -1,0 +1,465 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 600 460"
+    fill="none"
+    role="img"
+    aria-labelledby="intarsia-title intarsia-description"
+>
+    <title id="intarsia-title">Intarsia</title>
+    <desc id="intarsia-description">
+        Isometric multilayer processor with an illuminated core
+        and animated data streams.
+    </desc>
+
+    <style>
+        .intarsia-pulse {
+            animation: intarsia-flow 4s linear infinite;
+        }
+
+        @keyframes intarsia-flow {
+            from { stroke-dashoffset: 100; }
+            to   { stroke-dashoffset: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .intarsia-pulse {
+                animation: none;
+                display: none;
+            }
+        }
+    </style>
+
+    <defs>
+        <!-- Ambient lighting -->
+
+        <radialGradient id="intarsia-falloff">
+            <stop offset=".35" stop-color="#fff"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+
+        <radialGradient id="intarsia-ambience">
+            <stop offset="0" stop-color="#aca69a" stop-opacity=".27"/>
+            <stop offset="1" stop-color="#777780" stop-opacity="0"/>
+        </radialGradient>
+
+        <mask
+            id="intarsia-field"
+            maskUnits="userSpaceOnUse"
+            x="0" y="0"
+            width="600" height="460"
+        >
+            <ellipse
+                cx="300" cy="230"
+                rx="300" ry="230"
+                fill="url(#intarsia-falloff)"
+            />
+        </mask>
+
+        <!-- Materials -->
+
+        <linearGradient id="intarsia-cap" x2=".72" y2=".93">
+            <stop offset="0" stop-color="#b9bac0"/>
+            <stop offset=".21" stop-color="#616268"/>
+            <stop offset=".52" stop-color="#323338"/>
+            <stop offset=".89" stop-color="#1a1b1e"/>
+            <stop offset="1" stop-color="#424247"/>
+        </linearGradient>
+
+        <linearGradient id="intarsia-metal">
+            <stop offset="0" stop-color="#212226"/>
+            <stop offset=".016" stop-color="#a4a4ab"/>
+            <stop offset=".06" stop-color="#54555c"/>
+            <stop offset=".28" stop-color="#323338"/>
+            <stop offset=".478" stop-color="#737379"/>
+            <stop offset=".498" stop-color="#b6b5b4"/>
+            <stop offset=".509" stop-color="#535356"/>
+            <stop offset=".55" stop-color="#1b1c1f"/>
+            <stop offset=".88" stop-color="#101014"/>
+            <stop offset=".967" stop-color="#525256"/>
+            <stop offset=".99" stop-color="#96969e"/>
+            <stop offset="1" stop-color="#303037"/>
+        </linearGradient>
+
+        <linearGradient id="intarsia-chrome" x2=".92" y2=".25">
+            <stop offset="0" stop-color="#797a83"/>
+            <stop offset=".28" stop-color="#fff"/>
+            <stop offset=".54" stop-color="#a2a3aa"/>
+            <stop offset=".82" stop-color="#fcf8ee"/>
+            <stop offset="1" stop-color="#73747a"/>
+        </linearGradient>
+
+        <linearGradient id="intarsia-core" x2="1" y2=".06">
+            <stop offset="0" stop-color="#fff4de"/>
+            <stop offset=".09" stop-color="#e4a668"/>
+            <stop offset=".34" stop-color="#ffdd9f"/>
+            <stop offset=".51" stop-color="#fff3d8"/>
+            <stop offset=".65" stop-color="#f6cc92"/>
+            <stop offset=".9" stop-color="#bf8651"/>
+            <stop offset="1" stop-color="#fff0d1"/>
+        </linearGradient>
+
+        <linearGradient
+            id="intarsia-fiber"
+            gradientUnits="userSpaceOnUse"
+            x1="0" y1="0"
+            x2="246" y2="0"
+        >
+            <stop offset="0" stop-color="#a47744" stop-opacity="0"/>
+            <stop offset=".55" stop-color="#f2bd80"/>
+            <stop offset="1" stop-color="#fff5db"/>
+        </linearGradient>
+
+        <!-- Surface textures -->
+
+        <pattern
+            id="intarsia-grain"
+            width="3" height="3"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(28)"
+        >
+            <path
+                d="M0 0H3"
+                stroke="#fff"
+                stroke-opacity=".085"
+                stroke-width=".7"
+            />
+        </pattern>
+
+        <pattern
+            id="intarsia-fins"
+            width="4" height="6"
+            patternUnits="userSpaceOnUse"
+        >
+            <path d="M1 0V6" stroke="#08090a" stroke-width="1.5"/>
+            <path
+                d="M2 0V6"
+                stroke="#eee"
+                stroke-opacity=".28"
+                stroke-width=".8"
+            />
+        </pattern>
+
+        <pattern
+            id="intarsia-grid"
+            width="42" height="22"
+            patternUnits="userSpaceOnUse"
+        >
+            <path
+                d="M0 11 21 0 42 11 21 22Z"
+                stroke="#85858c"
+                stroke-opacity=".3"
+                stroke-width=".65"
+            />
+        </pattern>
+
+        <!-- Optical effects -->
+
+        <filter
+            id="intarsia-glow"
+            x="-50%" y="-120%"
+            width="200%" height="340%"
+            color-interpolation-filters="sRGB"
+        >
+            <feGaussianBlur stdDeviation="6"/>
+        </filter>
+
+        <filter
+            id="intarsia-blur"
+            x="-50%" y="-80%"
+            width="200%" height="300%"
+            color-interpolation-filters="sRGB"
+        >
+            <feGaussianBlur stdDeviation="17"/>
+        </filter>
+
+        <!-- Base geometry -->
+
+        <path
+            id="intarsia-tile"
+            d="
+                M-163-11 -22-86
+                Q0-98 22-86
+                L163-11
+                Q184 0 163 11
+                L22 86
+                Q0 98 -22 86
+                L-163 11
+                Q-184 0 -163-11Z
+            "
+        />
+
+        <path
+            id="intarsia-rim"
+            d="
+                M-173.5 0
+                V18
+                Q-173.5 23.5 -163 29
+                L-22 104
+                Q0 116 22 104
+                L163 29
+                Q173.5 23.5 173.5 18
+                V0
+                L0 89Z
+            "
+        />
+
+        <!-- Reusable processor layer -->
+
+        <g id="intarsia-layer">
+            <use
+                href="#intarsia-rim"
+                fill="url(#intarsia-metal)"
+                stroke="#0c0c0e"
+                stroke-width="1.2"
+            />
+
+            <use
+                href="#intarsia-rim"
+                fill="url(#intarsia-fins)"
+                opacity=".6"
+            />
+
+            <use
+                href="#intarsia-tile"
+                fill="url(#intarsia-cap)"
+                stroke="url(#intarsia-chrome)"
+                stroke-width="1.1"
+            />
+        </g>
+
+        <!-- Illuminated core layer -->
+
+        <g id="intarsia-active-layer">
+            <use href="#intarsia-layer"/>
+
+            <use
+                href="#intarsia-tile"
+                stroke="#ffbb6a"
+                stroke-width="16"
+                filter="url(#intarsia-blur)"
+            />
+
+            <use
+                href="#intarsia-tile"
+                stroke="#ffcc87"
+                stroke-width="8"
+                filter="url(#intarsia-glow)"
+            />
+
+            <use
+                href="#intarsia-tile"
+                fill="url(#intarsia-core)"
+                stroke="#fff8de"
+                stroke-width="2"
+            />
+        </g>
+
+        <!-- Mechanical details -->
+
+        <g id="intarsia-fittings">
+            <ellipse
+                cx="146" cy="0"
+                rx="3.6" ry="1.9"
+                fill="#191a1e"
+                stroke="#999"
+                stroke-width=".75"
+            />
+
+            <path
+                d="
+                    M56 48.96l4 2
+                    M61 46.30l4 2
+                    M66 43.64l4 2
+                    M71 40.98l4 2
+                    M76 38.32l4 2
+                    M81 35.66l4 2
+                    M86 33.00l4 2
+                    M91 30.34l4 2
+                    M96 27.68l4 2
+                    M101 25.02l4 2
+                    M106 22.36l4 2
+                    M111 19.70l4 2
+                    M116 17.04l4 2
+                "
+                stroke="#c8c8cd"
+                stroke-width=".8"
+                opacity=".52"
+            />
+        </g>
+
+        <!-- Brand mark -->
+
+        <g id="intarsia-brand">
+            <g
+                transform="matrix(1 -.53 1 .53 71 39)"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+                font-size="23"
+                font-weight="600"
+            >
+                <text y="-1.7" fill="#151518">Intarsia</text>
+                <text fill="#9c9ca2">Intarsia</text>
+            </g>
+
+            <path
+                transform="translate(0 -5)"
+                d="
+                    M-57-10 0-40 57-10 0 20Z
+                    M-55 0 0 29 55 0V8L0 37-55 8Z
+                    M-55 16 0 45 55 16V24L0 53-55 24Z
+                "
+                fill="url(#intarsia-chrome)"
+                stroke="#141418"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+            />
+        </g>
+
+        <!-- Processor cover -->
+
+        <g id="intarsia-cover">
+            <use href="#intarsia-layer"/>
+
+            <use
+                href="#intarsia-tile"
+                fill="url(#intarsia-grain)"
+            />
+
+            <path
+                d="M-171-1Q-174 4-160 11L-22 84Q0 96 22 84L160 11"
+                stroke="url(#intarsia-chrome)"
+                stroke-opacity=".45"
+                stroke-width=".7"
+            />
+
+            <use
+                href="#intarsia-tile"
+                transform="scale(.966)"
+                stroke="#141419"
+                stroke-width=".85"
+            />
+
+            <use
+                href="#intarsia-tile"
+                transform="scale(.955)"
+                stroke="url(#intarsia-chrome)"
+                stroke-opacity=".48"
+                stroke-width=".8"
+            />
+
+            <use href="#intarsia-brand"/>
+            <use href="#intarsia-fittings"/>
+            <use href="#intarsia-fittings" transform="scale(-1 1)"/>
+        </g>
+
+        <!-- Data streams -->
+
+        <g id="intarsia-signals">
+            <g
+                stroke="url(#intarsia-fiber)"
+                stroke-linecap="round"
+            >
+                <!-- Primary channels -->
+
+                <path
+                    d="
+                        M0 98 C102 98 97 201 157 201H246
+                        M0 134C102 134 97 213 157 213H246
+                        M0 170C102 170 97 225 157 225H246
+                        M0 206C102 206 97 237 157 237H246
+                        M0 242C102 242 97 249 157 249H246
+                    "
+                    stroke-width="1.25"
+                    opacity=".88"
+                />
+
+                <!-- Secondary channels -->
+
+                <path
+                d="
+                    M0 110C102 110 97 205 157 205H246
+                    M0 122C102 122 97 209 157 209H246
+                    M0 146C102 146 97 217 157 217H246
+                    M0 158C102 158 97 221 157 221H246
+                    M0 182C102 182 97 229 157 229H246
+                    M0 194C102 194 97 233 157 233H246
+                    M0 218C102 218 97 241 157 241H246
+                    M0 230C102 230 97 245 157 245H246
+                "
+                stroke-width=".65"
+                opacity=".46"
+                />
+
+                <path
+                    d="M28 170C102 170 97 225 157 225H240"
+                    stroke-width="2"
+                    filter="url(#intarsia-glow)"
+                />
+            </g>
+
+            <!-- Animated data packet -->
+
+            <path
+                class="intarsia-pulse"
+                d="M0 170C102 170 97 225 157 225H210"
+                pathLength="100"
+                stroke="#fff4e2"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-dasharray="7 93"
+            />
+
+            <circle
+                cx="83" cy="186.6"
+                r="1.75"
+                fill="#ffdfac"
+            />
+        </g>
+    </defs>
+
+    <!-- Scene -->
+
+    <g aria-hidden="true">
+        <!-- Environment -->
+
+        <ellipse
+            cx="300" cy="220"
+            rx="292" ry="222"
+            fill="url(#intarsia-ambience)"
+        />
+
+        <rect
+            width="600"
+            height="460"
+            fill="url(#intarsia-grid)"
+            mask="url(#intarsia-field)"
+        />
+
+        <!-- Input and output channels -->
+
+        <use href="#intarsia-signals"/>
+
+        <use
+            href="#intarsia-signals"
+            transform="translate(600 450) rotate(180)"
+        />
+
+        <!-- Processor assembly -->
+
+        <g transform="translate(300 218)">
+            <use
+                href="#intarsia-tile"
+                y="114"
+                fill="#000"
+                opacity=".68"
+                filter="url(#intarsia-blur)"
+            />
+
+            <use href="#intarsia-layer" y="92"/>
+            <use href="#intarsia-layer" y="47"/>
+            <use href="#intarsia-active-layer"/>
+            <use href="#intarsia-layer" y="-47"/>
+            <use href="#intarsia-cover" y="-92"/>
+        </g>
+    </g>
+</svg>

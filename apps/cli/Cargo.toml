@@ -1,0 +1,18 @@
+[package]
+name = "intarsia-cli"
+description = "Command-line application of the Intarsia search indexer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "intarsia"
+path = "src/main.rs"
+
+[dependencies]
+intarsia-core.workspace = true
+
+[lints]
+workspace = true
